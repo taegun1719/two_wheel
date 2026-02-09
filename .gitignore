@@ -13,3 +13,4 @@ mjcf/
 *.asset_hash
 configuration/
 .vscode/
+.vscode/
