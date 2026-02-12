@@ -1,0 +1,210 @@
+<?xml version="1.0"?>
+<robot name="bipedal_wheel_leg_knee_jump">
+
+  <!-- ================================================= -->
+  <!-- BASE -->
+  <!-- ================================================= -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.4 0.25 0.15"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.6 0.6 0.6 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.4 0.25 0.15"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="10.0"/>
+      <inertia
+        ixx="0.25" iyy="0.35" izz="0.4"
+        ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ================================================= -->
+  <!-- LEFT LEG -->
+  <!-- ================================================= -->
+
+  <!-- LEFT HIP LINK -->
+  <link name="left_thigh">
+    <visual>
+      <geometry>
+        <box size="0.05 0.05 0.25"/>
+      </geometry>
+      <origin xyz="0 0 -0.125"/>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.05 0.05 0.25"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.02" iyy="0.02" izz="0.01"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- LEFT HIP JOINT -->
+  <joint name="left_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="left_thigh"/>
+    <origin xyz="0 0.125 0"/>
+    <axis xyz="1 0 0"/>
+    <!-- Jump preload + extension -->
+    <limit lower="-1.4" upper="0.6" effort="120" velocity="12"/>
+  </joint>
+
+  <!-- LEFT SHIN -->
+  <link name="left_shin">
+    <visual>
+      <geometry>
+        <box size="0.04 0.04 0.25"/>
+      </geometry>
+      <origin xyz="0 0 -0.125"/>
+      <material name="cyan"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.04 0.04 0.25"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.5"/>
+      <inertia ixx="0.015" iyy="0.015" izz="0.008"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- LEFT KNEE JOINT -->
+  <joint name="left_knee_joint" type="revolute">
+    <parent link="left_thigh"/>
+    <child link="left_shin"/>
+    <origin xyz="0 0 -0.25"/>
+    <axis xyz="1 0 0"/>
+    <!-- Deep fold + strong extension -->
+    <limit lower="-2.2" upper="0.0" effort="100" velocity="14"/>
+  </joint>
+
+  <!-- LEFT WHEEL -->
+  <link name="left_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+      <origin xyz="0 0 -0.25" rpy="1.5708 0 0"/>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.005" iyy="0.005" izz="0.005"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="left_shin"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0 -0.25"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ================================================= -->
+  <!-- RIGHT LEG (SYMMETRIC) -->
+  <!-- ================================================= -->
+
+  <link name="right_thigh">
+    <visual>
+      <geometry>
+        <box size="0.05 0.05 0.25"/>
+      </geometry>
+      <origin xyz="0 0 -0.125"/>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.05 0.05 0.25"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.02" iyy="0.02" izz="0.01"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="right_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_thigh"/>
+    <origin xyz="0 -0.125 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.4" upper="0.6" effort="120" velocity="12"/>
+  </joint>
+
+  <link name="right_shin">
+    <visual>
+      <geometry>
+        <box size="0.04 0.04 0.25"/>
+      </geometry>
+      <origin xyz="0 0 -0.125"/>
+      <material name="pink"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.04 0.04 0.25"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.5"/>
+      <inertia ixx="0.015" iyy="0.015" izz="0.008"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="right_knee_joint" type="revolute">
+    <parent link="right_thigh"/>
+    <child link="right_shin"/>
+    <origin xyz="0 0 -0.25"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.2" upper="0.0" effort="100" velocity="14"/>
+  </joint>
+
+  <link name="right_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+      <origin xyz="0 0 -0.25" rpy="1.5708 0 0"/>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.005" iyy="0.005" izz="0.005"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="right_shin"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 0 -0.25"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+</robot>
