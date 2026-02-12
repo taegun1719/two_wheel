@@ -14,3 +14,7 @@ mjcf/
 configuration/
 .vscode/
 .vscode/
+.vscode/browse.vc.db
+.vscode/browse.vc.db-*
+.vscode/*.db
+.vscode/*.db-*
